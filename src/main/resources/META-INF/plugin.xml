@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.github.vcnkl.langthemes</id>
+    <name>File Type Schemes</name>
+    <vendor url="https://github.com/vcnkl/intellij-filetype-schemes">vcnkl</vendor>
+    <description><![CDATA[
+        Use a different editor color scheme per file type.
+        <br/><br/>
+        Adds an <b>Appearance &amp; Behavior | File Type Schemes</b> settings page where you map
+        file types to editor color schemes. The chosen scheme is applied only to the syntax colors of
+        matching files in the editor &mdash; it never changes the IDE theme, the terminal, Run/Debug
+        consoles or other open files. Split panes showing different file types each keep their own
+        scheme. Unmapped file types use the IDE's default editor color scheme.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <editorFactoryListener
+            implementation="com.github.vcnkl.langthemes.LangThemeEditorFactoryListener"/>
+        <applicationConfigurable
+            parentId="appearance"
+            id="com.github.vcnkl.langthemes.settings.LangThemeConfigurable"
+            instance="com.github.vcnkl.langthemes.settings.LangThemeConfigurable"
+            displayName="File Type Schemes"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener
+            class="com.github.vcnkl.langthemes.LangThemeColorSchemeListener"
+            topic="com.intellij.openapi.editor.colors.EditorColorsListener"/>
+    </applicationListeners>
+</idea-plugin>
